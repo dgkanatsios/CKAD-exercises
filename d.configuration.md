@@ -185,7 +185,7 @@ status: {}
 
 ```bash
 kubectl create -f pod.yaml
-kubectl exec -it nginx -- env 
+kubectl exec -it nginx -- env
 ```
 
 </p>
@@ -343,13 +343,13 @@ spec:
       requests:
         memory: "256Mi"
         cpu: "100m"
-      limits:    
+      limits:
         memory: "512Mi"
         cpu: "200m"
   dnsPolicy: ClusterFirst
   restartPolicy: Always
 status: {}
-``` 
+```
 
 </p>
 </details>
@@ -426,7 +426,7 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Always
 status: {}
-``` 
+```
 
 ```bash
 kubectl apply -f 2.yaml
@@ -868,7 +868,7 @@ kubernetes.io > Documentation > Tasks > Configure Pods and Containers > [Configu
 ```bash
 kubectl get sa --all-namespaces
 ```
-Alternatively 
+Alternatively
 
 ```bash
 kubectl get sa -A
@@ -949,7 +949,7 @@ metadata:
     run: nginx
   name: nginx
 spec:
-  serviceAccount: myuser # we use pod.spec.serviceAccount
+  serviceAccountName: myuser # we use pod.spec.serviceAccountName
   containers:
   - image: nginx
     imagePullPolicy: IfNotPresent
@@ -975,7 +975,7 @@ kubectl exec -it nginx -- cat /var/run/secrets/kubernetes.io/serviceaccount/toke
 
 <details><summary>show</summary>
 <p>
-  
+
 ```bash
 kubectl create token myuser
 ```
